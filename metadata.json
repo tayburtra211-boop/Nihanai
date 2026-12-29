@@ -1,0 +1,6 @@
+{
+  "name": "NIHAN AI – AI Human Control System",
+  "description": "Mobile-first bilingual (Bengali & English) AI assistant with Gemini-powered chat, browser voice input/output, wake phrase detection, on-device face/hand/eye tracking, and permission-based device actions.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #070b19;
+  --color-navy-900: #0b1126;
+  --color-navy-850: #101733;
+  --color-navy-800: #151e40;
+  --color-navy-700: #1f2b57;
+  --color-violet-brand: #7c3aed;
+  --color-violet-bright: #8b5cf6;
+  --color-violet-soft: #c4b5fd;
+  --color-indigo-muted: #94a3c8;
+  --color-surface-line: #1f2a4d;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f4f3ff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceaff;
+  --border-subtle: rgba(91, 33, 182, 0.14);
+  --border-strong: rgba(109, 40, 217, 0.32);
+  --text-primary: #11162c;
+  --text-secondary: #4e567a;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #070b19;
+  --bg-surface: #0d142c;
+  --bg-elevated: #131c3a;
+  --border-subtle: rgba(167, 139, 250, 0.14);
+  --border-strong: rgba(167, 139, 250, 0.28);
+  --text-primary: #f1f5ff;
+  --text-secondary: #94a3c8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Crisp Bengali optical balance */
+:lang(bn),
+.font-bengali {
+  font-family: var(--font-bengali);
+  line-height: 1.65;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(124, 58, 237, 0.35);
+  border-radius: 9999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.ambient-navy {
+  background-color: #f4f3ff;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(124, 58, 237, 0.1), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(79, 70, 229, 0.08), transparent 60%);
+}
+
+.dark .ambient-navy {
+  background-color: #070b19;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(124, 58, 237, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(79, 70, 229, 0.14), transparent 60%);
+}
+
+/* Smooth compositor-only animations for AssistantOrb */
+@keyframes orb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.orb-spin {
+  animation: orb-spin-slow 12s linear infinite;
+}
+
+.orb-breathe {
+  animation: orb-breathe 3.6s ease-in-out infinite;
+}
+
+.orb-active-ring {
+  animation: orb-pulse-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.orb-active-ring-delay {
+  animation: orb-pulse-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: 0.65s;
+}
+
+@keyframes voice-eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-eq-bar {
+  transform-origin: center;
+  animation: voice-eq-bounce 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
